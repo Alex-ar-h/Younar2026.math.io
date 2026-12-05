@@ -1,0 +1,419 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f5f4ef">
+  <meta name="description" content="Perfil académico, docencia y recursos para estudiantes universitarios.">
+  <title>Perfil académico | Docencia universitaria</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --ink: #1d2925;
+      --muted: #64716b;
+      --paper: #f5f4ef;
+      --surface: #fffefa;
+      --line: #e5e6de;
+      --green: #2f7258;
+      --green-dark: #245841;
+      --green-soft: #e5efe8;
+      --orange: #e6a46c;
+      --serif: Georgia, "Times New Roman", serif;
+      font-family: "Segoe UI", Arial, sans-serif;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      color: var(--ink);
+      background: var(--paper);
+      line-height: 1.6;
+    }
+    a { color: inherit; }
+    .wrap { width: min(1120px, calc(100% - 48px)); margin: 0 auto; }
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      min-height: 78px;
+      border-bottom: 1px solid var(--line);
+    }
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 700;
+      text-decoration: none;
+      letter-spacing: -.03em;
+    }
+    .brand-mark {
+      display: grid;
+      width: 34px;
+      height: 34px;
+      place-items: center;
+      border-radius: 11px;
+      color: white;
+      background: var(--green);
+      font-family: var(--serif);
+      font-size: 20px;
+    }
+    nav { display: flex; gap: 28px; }
+    nav a {
+      color: var(--muted);
+      font-size: 14px;
+      text-decoration: none;
+    }
+    nav a:hover, nav a:focus-visible { color: var(--green); }
+    .hero {
+      display: grid;
+      grid-template-columns: 1.35fr .65fr;
+      align-items: center;
+      gap: 50px;
+      padding: 82px 0 76px;
+    }
+    .eyebrow {
+      margin: 0 0 16px;
+      color: var(--green);
+      font-size: 12px;
+      font-weight: 750;
+      letter-spacing: .14em;
+      text-transform: uppercase;
+    }
+    h1, h2, h3, p { margin-top: 0; }
+    h1 {
+      max-width: 700px;
+      margin-bottom: 20px;
+      font-family: var(--serif);
+      font-size: clamp(42px, 6vw, 72px);
+      font-weight: 400;
+      letter-spacing: -.055em;
+      line-height: 1.04;
+    }
+    h1 span { color: var(--green); font-style: italic; }
+    .intro { max-width: 570px; margin-bottom: 28px; color: var(--muted); font-size: 17px; }
+    .actions { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; }
+    .button {
+      display: inline-flex;
+      min-height: 46px;
+      align-items: center;
+      justify-content: center;
+      padding: 0 18px;
+      border: 1px solid var(--green);
+      border-radius: 8px;
+      background: var(--green);
+      color: white;
+      font-size: 14px;
+      font-weight: 650;
+      text-decoration: none;
+      transition: background .2s, transform .2s;
+    }
+    .button:hover { transform: translateY(-2px); background: var(--green-dark); }
+    .button.secondary { background: transparent; color: var(--green); }
+    .button.secondary:hover { background: var(--green-soft); }
+    .profile-card {
+      position: relative;
+      padding: 28px;
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      background: var(--surface);
+      box-shadow: 0 18px 50px rgb(29 41 37 / 6%);
+    }
+    .profile-card::before {
+      position: absolute;
+      top: -13px;
+      right: 24px;
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      background: var(--orange);
+      content: "";
+    }
+    .avatar {
+      display: grid;
+      width: 62px;
+      height: 62px;
+      margin-bottom: 22px;
+      place-items: center;
+      border-radius: 18px;
+      background: var(--green-soft);
+      color: var(--green);
+      font-family: var(--serif);
+      font-size: 25px;
+    }
+    .profile-card h2 { margin-bottom: 3px; font-family: var(--serif); font-size: 26px; font-weight: 400; }
+    .profile-card > p { margin-bottom: 22px; color: var(--muted); font-size: 14px; }
+    .profile-detail { padding: 13px 0; border-top: 1px solid var(--line); }
+    .profile-detail span { display: block; color: var(--muted); font-size: 11px; letter-spacing: .1em; text-transform: uppercase; }
+    .profile-detail strong { font-size: 14px; font-weight: 600; }
+    section { scroll-margin-top: 28px; }
+    .section-heading {
+      display: flex;
+      align-items: end;
+      justify-content: space-between;
+      gap: 20px;
+      margin-bottom: 24px;
+    }
+    .section-heading h2 {
+      margin-bottom: 0;
+      font-family: var(--serif);
+      font-size: clamp(30px, 4vw, 42px);
+      font-weight: 400;
+      letter-spacing: -.04em;
+    }
+    .section-heading p { max-width: 380px; margin-bottom: 3px; color: var(--muted); font-size: 14px; }
+    .study-section { padding: 58px 0 72px; border-top: 1px solid var(--line); }
+    .semester-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; }
+    .semester {
+      padding: 24px;
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      background: var(--surface);
+    }
+    .semester-top { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+    .semester h3 { margin-bottom: 4px; font-family: var(--serif); font-size: 23px; font-weight: 400; }
+    .semester-count { color: var(--muted); font-size: 12px; }
+    .semester-icon {
+      display: grid;
+      width: 38px;
+      height: 38px;
+      flex: 0 0 auto;
+      place-items: center;
+      border-radius: 12px;
+      background: var(--green-soft);
+      color: var(--green);
+      font-size: 18px;
+    }
+    .empty-note {
+      margin: 20px 0 0;
+      padding: 14px;
+      border-radius: 9px;
+      background: #f6f6f1;
+      color: var(--muted);
+      font-size: 13px;
+    }
+    .notes-storage-hint { margin: -10px 0 24px; color: var(--muted); font-size: 13px; }
+    .semester-tools { margin-top: 18px; }
+    .note-editor {
+      margin-top: 16px;
+      border-top: 1px solid var(--line);
+      padding-top: 14px;
+    }
+    .note-editor summary {
+      width: fit-content;
+      color: var(--green);
+      cursor: pointer;
+      font-size: 13px;
+      font-weight: 650;
+    }
+    .note-form { display: grid; gap: 12px; margin-top: 14px; }
+    .note-form label { display: grid; gap: 5px; color: var(--muted); font-size: 12px; font-weight: 600; }
+    .note-form input, .note-form textarea {
+      width: 100%;
+      padding: 10px 11px;
+      border: 1px solid var(--line);
+      border-radius: 7px;
+      background: white;
+      color: var(--ink);
+      font: inherit;
+      font-size: 13px;
+    }
+    .note-form textarea { min-height: 92px; resize: vertical; }
+    .note-form .button { width: fit-content; min-height: 40px; cursor: pointer; }
+    .note-list { display: grid; gap: 10px; margin: 16px 0 0; padding: 0; list-style: none; }
+    .note-item { padding: 13px; border: 1px solid var(--line); border-radius: 9px; background: #fff; }
+    .note-item h4 { margin: 0; font-size: 14px; }
+    .note-item .note-subject { margin: 2px 0 8px; color: var(--green); font-size: 11px; font-weight: 650; }
+    .note-item .note-content { margin: 0; color: var(--muted); font-size: 13px; white-space: pre-wrap; overflow-wrap: anywhere; }
+    .note-item-actions { display: flex; align-items: center; gap: 14px; margin-top: 10px; font-size: 12px; }
+    .note-item-actions a { color: var(--green); }
+    .delete-note { padding: 0; border: 0; background: none; color: #934638; cursor: pointer; font: inherit; text-decoration: underline; }
+    .note-status { min-height: 1.4em; margin: 8px 0 0; color: var(--muted); font-size: 12px; }
+    .note-status[data-error="true"] { color: #934638; }
+    .about-section {
+      display: grid;
+      grid-template-columns: .8fr 1.2fr;
+      gap: 45px;
+      padding: 60px 0;
+      border-top: 1px solid var(--line);
+    }
+    .about-section h2 { margin: 0; font-family: var(--serif); font-size: 37px; font-weight: 400; letter-spacing: -.04em; }
+    .about-section p { margin-bottom: 12px; color: var(--muted); }
+    .contact-link { color: var(--green); font-weight: 650; text-decoration-thickness: 1px; text-underline-offset: 4px; }
+    .focus-section { padding: 58px 0 64px; border-top: 1px solid var(--line); }
+    .focus-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+    .focus-card { padding: 22px; border: 1px solid var(--line); border-radius: 14px; background: var(--surface); }
+    .focus-card .semester-icon { margin-bottom: 16px; }
+    .focus-card h3 { margin-bottom: 7px; font-family: var(--serif); font-size: 21px; font-weight: 400; }
+    .focus-card p { margin: 0; color: var(--muted); font-size: 13px; }
+    footer { padding: 22px 0; border-top: 1px solid var(--line); color: var(--muted); font-size: 12px; }
+    footer .wrap { display: flex; justify-content: space-between; gap: 14px; }
+    :focus-visible { outline: 3px solid var(--orange); outline-offset: 3px; }
+
+    @media (max-width: 720px) {
+      .wrap { width: min(100% - 36px, 540px); }
+      .topbar { min-height: 68px; }
+      nav { gap: 16px; }
+      nav a { font-size: 12px; }
+      .hero { grid-template-columns: 1fr; gap: 35px; padding: 58px 0; }
+      .profile-card { max-width: 460px; }
+      .section-heading { align-items: start; flex-direction: column; }
+      .semester-grid { grid-template-columns: 1fr; }
+      .focus-grid { grid-template-columns: 1fr; }
+      .about-section { grid-template-columns: 1fr; gap: 18px; padding: 45px 0; }
+    }
+    @media (max-width: 390px) {
+      .wrap { width: calc(100% - 28px); }
+      nav { gap: 10px; }
+      nav a { font-size: 11px; }
+      .brand { font-size: 14px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after { transition-duration: .01ms !important; }
+    }
+  </style>
+</head>
+<body>
+  <header class="wrap topbar">
+    <a class="brand" href="#inicio" aria-label="Ir al inicio">
+      <span class="brand-mark" aria-hidden="true">A</span>
+      <span>Perfil académico</span>
+    </a>
+    <nav aria-label="Navegación principal">
+      <a href="#perfil">Perfil</a>
+      <a href="#docencia">Docencia</a>
+      <a href="#recursos">Recursos</a>
+      <a href="#contacto">Contacto</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="wrap hero" id="inicio" aria-labelledby="hero-title">
+      <div>
+        <p class="eyebrow">Docencia · Investigación · Divulgación</p>
+        <h1 id="hero-title">Enseñar para comprender, <span>aprender para transformar.</span></h1>
+        <p class="intro">Soy <strong>Nombre y apellido</strong>, docente universitario en el área de <strong>tu disciplina</strong>. En este espacio comparto mi trayectoria, enfoque docente y materiales para mis estudiantes.</p>
+        <div class="actions">
+          <a class="button" href="#docencia">Ver cursos <span aria-hidden="true">&nbsp;↓</span></a>
+          <a class="button secondary" href="#perfil">Conocer mi perfil</a>
+        </div>
+      </div>
+
+      <aside class="profile-card" aria-label="Información académica">
+        <div class="avatar" aria-hidden="true">NA</div>
+        <h2>Nombre y apellido</h2>
+        <p>Docente universitario · Área de especialidad</p>
+        <div class="profile-detail">
+          <span>Universidad</span>
+          <strong>Nombre de la universidad</strong>
+        </div>
+        <div class="profile-detail">
+          <span>Facultad / departamento</span>
+          <strong>Nombre de la facultad</strong>
+        </div>
+        <div class="profile-detail">
+          <span>Áreas de especialidad</span>
+          <strong>Área 1 · Área 2 · Área 3</strong>
+        </div>
+      </aside>
+    </section>
+
+    <section class="study-section" id="docencia" aria-labelledby="study-title">
+      <div class="wrap">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">Cursos y asignaturas</p>
+            <h2 id="study-title">Docencia por semestre</h2>
+          </div>
+          <p>Consulta la organización de mis cursos. Personaliza cada periodo con tus asignaturas, programas y materiales.</p>
+        </div>
+        <p class="notes-storage-hint">Nota: los recursos agregados con el formulario se guardan en este navegador. Para compartirlos públicamente con tus estudiantes, añade enlaces y programas directamente al HTML.</p>
+
+        <div class="semester-grid" id="recursos">
+          <article class="semester" data-semester="1">
+            <div class="semester-top">
+              <div><h3>Primer semestre</h3><span class="semester-count">0 recursos</span></div>
+              <span class="semester-icon" aria-hidden="true">01</span>
+            </div>
+            <p class="empty-note">Aún no se han agregado materiales para este periodo.</p>
+            <div class="semester-tools"></div>
+          </article>
+          <article class="semester" data-semester="2">
+            <div class="semester-top">
+              <div><h3>Segundo semestre</h3><span class="semester-count">0 recursos</span></div>
+              <span class="semester-icon" aria-hidden="true">02</span>
+            </div>
+            <p class="empty-note">Aún no se han agregado materiales para este periodo.</p>
+            <div class="semester-tools"></div>
+          </article>
+          <article class="semester" data-semester="3">
+            <div class="semester-top">
+              <div><h3>Tercer semestre</h3><span class="semester-count">0 recursos</span></div>
+              <span class="semester-icon" aria-hidden="true">03</span>
+            </div>
+            <p class="empty-note">Aún no se han agregado materiales para este periodo.</p>
+            <div class="semester-tools"></div>
+          </article>
+          <article class="semester" data-semester="4">
+            <div class="semester-top">
+              <div><h3>Cuarto semestre</h3><span class="semester-count">0 recursos</span></div>
+              <span class="semester-icon" aria-hidden="true">04</span>
+            </div>
+            <p class="empty-note">Aún no se han agregado materiales para este periodo.</p>
+            <div class="semester-tools"></div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="focus-section" aria-labelledby="focus-title">
+      <div class="wrap">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">Áreas de trabajo</p>
+            <h2 id="focus-title">Enseñanza y conocimiento</h2>
+          </div>
+          <p>Presenta aquí tus principales líneas académicas y actividades profesionales.</p>
+        </div>
+        <div class="focus-grid">
+          <article class="focus-card">
+            <span class="semester-icon" aria-hidden="true">01</span>
+            <h3>Docencia</h3>
+            <p>Describe tus asignaturas, niveles de enseñanza y experiencia docente.</p>
+          </article>
+          <article class="focus-card">
+            <span class="semester-icon" aria-hidden="true">02</span>
+            <h3>Investigación</h3>
+            <p>Incluye tus líneas de investigación, proyectos vigentes y colaboraciones.</p>
+          </article>
+          <article class="focus-card">
+            <span class="semester-icon" aria-hidden="true">03</span>
+            <h3>Publicaciones</h3>
+            <p>Añade enlaces a artículos, libros, ponencias u otros trabajos académicos.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="wrap about-section" id="perfil" aria-labelledby="about-title">
+      <div>
+        <p class="eyebrow">Perfil docente</p>
+        <h2 id="about-title">Una enseñanza centrada en el aprendizaje</h2>
+      </div>
+      <div>
+        <p>Escribe aquí tu biografía académica: formación, experiencia profesional, enfoque pedagógico y los temas que te interesa desarrollar con tus estudiantes. Sustituye estos textos de ejemplo por información verificable de tu trayectoria.</p>
+        <p id="contacto">Para consultas académicas o colaboración, <a class="contact-link" href="mailto:tu-correo@ejemplo.com">contacta por correo</a>.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      <span>© <span id="year">2026</span> Nombre y apellido</span>
+      <span>Docencia universitaria · Recursos académicos</span>
+    </div>
+  </footer>
+  <script src="script.js" defer></script>
+</body>
+</html>
