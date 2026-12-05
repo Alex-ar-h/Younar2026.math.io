@@ -50,7 +50,7 @@ function renderNotes(notes) {
     const semesterNotes = notes.filter((note) => note.semester === semester);
     emptyMessage.hidden = semesterNotes.length > 0;
     card.querySelector(".semester-count").textContent =
-      `${semesterNotes.length} ${semesterNotes.length === 1 ? "recurso" : "recursos"}`;
+      `${semesterNotes.length} ${semesterNotes.length === 1 ? "apunte" : "apuntes"}`;
 
     tools.querySelector(".note-list")?.remove();
     if (semesterNotes.length === 0) return;
@@ -77,7 +77,7 @@ function renderNotes(notes) {
       removeButton.type = "button";
       removeButton.addEventListener("click", () => {
         const updatedNotes = notes.filter((itemToKeep) => itemToKeep.id !== note.id);
-        saveNotes(updatedNotes, card, "Recurso eliminado de este navegador.");
+        saveNotes(updatedNotes, card);
       });
       actions.append(removeButton);
       item.append(actions);
@@ -87,17 +87,15 @@ function renderNotes(notes) {
   });
 }
 
-function saveNotes(notes, card, successMessage) {
+function saveNotes(notes, card) {
   const status = card.querySelector(".note-status");
   try {
     localStorage.setItem(STORAGE_KEY, JSON.stringify(notes));
     renderNotes(notes);
-    setStatus(status, successMessage || "Recurso guardado en este navegador.", false);
-    return true;
+    setStatus(status, "Apunte guardado en este navegador.", false);
   } catch (error) {
-    console.error("No se pudieron guardar los recursos.", error);
+    console.error("No se pudieron guardar los apuntes.", error);
     setStatus(status, "No se pudo guardar. Revisa el almacenamiento disponible del navegador.", true);
-    return false;
   }
 }
 
@@ -105,17 +103,17 @@ function createNoteForm(card) {
   const semester = card.dataset.semester;
   const tools = card.querySelector(".semester-tools");
   const details = createElement("details", "note-editor");
-  const summary = createElement("summary", "", "Agregar material");
+  const summary = createElement("summary", "", "Agregar un apunte");
   const form = createElement("form", "note-form");
   const status = createElement("p", "note-status", "");
   status.setAttribute("role", "status");
   status.setAttribute("aria-live", "polite");
 
   const fields = [
-    { name: "subject", label: "Asignatura", placeholder: "Ej.: Introducción a la biología", maxLength: 100 },
-    { name: "title", label: "Nombre del material", placeholder: "Ej.: Programa del curso", maxLength: 120 },
-    { name: "content", label: "Descripción", placeholder: "Describe brevemente este recurso...", maxLength: 5000, multiline: true },
-    { name: "url", label: "Enlace al material (opcional)", placeholder: "https://...", maxLength: 2000, type: "url" }
+    { name: "subject", label: "Materia", placeholder: "Ej.: Matemáticas", maxLength: 100 },
+    { name: "title", label: "Título del apunte", placeholder: "Ej.: Clase 1 — Introducción", maxLength: 120 },
+    { name: "content", label: "Contenido", placeholder: "Escribe aquí tus notas...", maxLength: 5000, multiline: true },
+    { name: "url", label: "Enlace a material (opcional)", placeholder: "https://...", maxLength: 2000, type: "url" }
   ];
 
   fields.forEach((field) => {
@@ -130,7 +128,7 @@ function createNoteForm(card) {
     form.append(label);
   });
 
-  const submit = createElement("button", "button", "Guardar recurso");
+  const submit = createElement("button", "button", "Guardar apunte");
   submit.type = "submit";
   form.append(submit);
   details.append(summary, form, status);
@@ -169,15 +167,14 @@ function createNoteForm(card) {
         url
       });
     } catch (error) {
-      console.error("No se pudieron leer los recursos guardados.", error);
-      setStatus(status, "No se pudieron cargar los recursos guardados. Revisa la consola del navegador.", true);
+      console.error("No se pudieron leer los apuntes guardados.", error);
+      setStatus(status, "No se pudieron cargar los apuntes guardados. Revisa la consola del navegador.", true);
       return;
     }
 
-    if (saveNotes(notes, card)) {
-      form.reset();
-      details.open = false;
-    }
+    saveNotes(notes, card);
+    form.reset();
+    details.open = false;
   });
 }
 
@@ -186,9 +183,9 @@ try {
   semesterCards.forEach(createNoteForm);
   renderNotes(notes);
 } catch (error) {
-  console.error("No se pudieron inicializar los recursos.", error);
+  console.error("No se pudieron inicializar los apuntes.", error);
   semesterCards.forEach((card) => {
-    const status = createElement("p", "note-status", "No se pudieron cargar los recursos guardados. Revisa la consola del navegador.");
+    const status = createElement("p", "note-status", "No se pudieron cargar los apuntes guardados. Revisa la consola del navegador.");
     status.dataset.error = "true";
     status.setAttribute("role", "status");
     card.querySelector(".semester-tools").append(status);
